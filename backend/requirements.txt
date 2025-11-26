@@ -1,0 +1,29 @@
+# Flask核心
+Flask==3.0.0
+Flask-SQLAlchemy==3.1.1
+Flask-CORS==4.0.0
+Flask-Migrate==4.0.5
+
+# 数据库
+PyMySQL==1.1.0
+SQLAlchemy==2.0.23
+
+# Redis
+redis==5.0.1
+
+# JWT
+PyJWT==2.8.0
+cryptography==41.0.7
+
+# 火山引擎SDK
+volcengine-python-sdk==1.0.90
+tos==2.6.5
+
+# 工具
+python-dotenv==1.0.0
+Werkzeug==3.0.1
+gunicorn==21.2.0
+
+# 开发工具
+pytest==7.4.3
+pytest-cov==4.1.0

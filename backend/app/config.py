@@ -22,7 +22,7 @@ class Config:
     # 数据库配置
     SQLALCHEMY_DATABASE_URI = os.getenv(
         'DATABASE_URL',
-        'mysql+pymysql://root:root123@localhost:3306/excel_training'
+        'mysql+pymysql://root:root@localhost:3306/excel_training'
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_POOL_SIZE = 10
@@ -87,8 +87,10 @@ class ProductionConfig(Config):
 
 class TestingConfig(Config):
     """测试环境配置"""
+    DEBUG = True
     TESTING = True
     SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
+    WTF_CSRF_ENABLED = False
 
 
 config = {

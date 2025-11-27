@@ -13,7 +13,7 @@ class User(BaseModel, SoftDeleteMixin, TimestampMixin):
     """用户模型"""
     
     __tablename__ = 'users'
-    
+
     user_id = db.Column(db.BigInteger, primary_key=True, autoincrement=True)
     username = db.Column(db.String(100), unique=True, nullable=False, comment='用户名')
     real_name = db.Column(db.String(100), comment='真实姓名')

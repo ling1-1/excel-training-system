@@ -68,12 +68,12 @@ class UserSubmission(BaseModel, SoftDeleteMixin):
     
     # 索引
     __table_args__ = (
-        db.Index('idx_user_id', 'user_id'),
-        db.Index('idx_step_id', 'step_id'),
-        db.Index('idx_experiment_id', 'experiment_id'),
+        db.Index('idx_UserSubmission_user_id', 'user_id'),
+        db.Index('idx_submission_step_id', 'step_id'),
+        db.Index('idx_UserSubmission_experiment_id', 'experiment_id'),
         db.Index('idx_user_step', 'user_id', 'step_id'),
-        db.Index('idx_is_correct', 'is_correct'),
-        db.Index('idx_submitted_at', 'submitted_at'),
+        db.Index('idx_submission_is_correct', 'is_correct'),
+        db.Index('idx_submission_submitted_at', 'submitted_at'),
     )
     
     def to_dict(self):
@@ -107,7 +107,7 @@ class UserProgress(BaseModel, TimestampMixin):
     """学生进度模型"""
     
     __tablename__ = 'user_progress'
-    
+
     progress_id = db.Column(db.BigInteger, primary_key=True, autoincrement=True)
     user_id = db.Column(
         db.BigInteger,
@@ -142,10 +142,10 @@ class UserProgress(BaseModel, TimestampMixin):
     # 唯一约束
     __table_args__ = (
         db.UniqueConstraint('user_id', 'experiment_id', name='uk_user_experiment'),
-        db.Index('idx_user_id', 'user_id'),
-        db.Index('idx_experiment_id', 'experiment_id'),
-        db.Index('idx_status', 'status'),
-        db.Index('idx_completed_at', 'completed_at'),
+        db.Index('idx_UserProgress_user_id', 'user_id'),
+        db.Index('idx_UserProgress_experiment_id', 'experiment_id'),
+        db.Index('idx_progress_status', 'status'),
+        db.Index('idx_progress_completed_at', 'completed_at'),
     )
     
     def to_dict(self):

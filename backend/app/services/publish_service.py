@@ -8,6 +8,7 @@ from datetime import datetime
 from app.extensions import db
 from app.models import Experiment, ExperimentStep
 from app.utils.exceptions import PublishError, ResourceNotFoundError
+from typing import Dict
 
 
 class PublishService:

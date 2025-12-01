@@ -18,6 +18,17 @@ from app.utils.exceptions import (
 from app.utils.jwt_helper import JWTHelper, require_auth
 from app.utils.decorators import require_roles, validate_request
 
+try:
+    from app.utils.validator import (
+        Validator,
+        ExperimentValidator,
+        SubmissionValidator,
+        UserValidator
+    )
+except ImportError:
+    # 如果validator.py还未创建，避免导入错误
+    pass
+
 __all__ = [
     'success_response',
     'error_response',
@@ -33,5 +44,9 @@ __all__ = [
     'JWTHelper',
     'require_auth',
     'require_roles',
-    'validate_request'
+    'validate_request',
+    'Validator',
+    'ExperimentValidator',
+    'SubmissionValidator',
+    'UserValidator'
 ]

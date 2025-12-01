@@ -1,208 +1,46 @@
-# Excel实训系统 - 前端项目
+# Getting Started with Create React App
 
-## 技术栈
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-- Vue 3.4
-- Vite 5.0
-- Element Plus 2.5
-- Vue Router 4.2
-- Pinia 2.1
-- Axios 1.6
+## Available Scripts
 
-## 快速开始
+In the project directory, you can run:
 
-### 安装依赖
+### `npm start`
 
-```bash
-npm install
-```
+Runs the app in the development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-### 开发环境
+The page will reload if you make edits.\
+You will also see any lint errors in the console.
 
-```bash
-npm run dev
-```
+### `npm test`
 
-访问 http://localhost:5173
+Launches the test runner in the interactive watch mode.\
+See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-### 生产构建
+### `npm run build`
 
-```bash
-npm run build
-```
+Builds the app for production to the `build` folder.\
+It correctly bundles React in production mode and optimizes the build for the best performance.
 
-构建产物在 `dist/` 目录
+The build is minified and the filenames include the hashes.\
+Your app is ready to be deployed!
 
-## 项目结构
+See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-```
-frontend/
-├── public/              # 静态资源
-├── src/
-│   ├── api/            # API接口定义
-│   ├── components/     # 公共组件
-│   ├── router/         # 路由配置
-│   ├── store/          # Pinia状态管理
-│   ├── utils/          # 工具函数
-│   ├── views/          # 页面组件
-│   │   ├── student/   # 学生端页面
-│   │   └── teacher/   # 教师端页面
-│   ├── App.vue        # 根组件
-│   └── main.js        # 入口文件
-├── index.html
-├── package.json
-└── vite.config.js
-```
+### `npm run eject`
 
-## 核心功能
+**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
 
-### 学生端
+If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-- ✅ 查看已发布的实验列表
-- ✅ 查看实验详情和要求
-- ✅ 上传作业图片（自动上传到TOS）
-- ✅ 提交作业并查看AI批改结果
-- ✅ 查看学习进度
+Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
 
-### 教师端
+You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
 
-- ✅ 创建实验（默认草稿状态）
-- ✅ 添加实验步骤
-- ✅ 上传标准答案图片
-- ✅ 发布实验（自动验证）
-- ✅ 管理实验（编辑、归档）
+## Learn More
 
-## 环境变量
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-创建 `.env` 文件：
-
-```bash
-VITE_API_BASE_URL=http://localhost:5000/api
-```
-
-## 关键组件
-
-### ImageUploader
-
-图片上传组件，特性：
-- 拖拽上传
-- 图片预览
-- 自动上传到TOS
-- 进度显示
-- v-model双向绑定URL
-
-使用示例：
-
-```vue
-<ImageUploader
-  v-model="imageUrl"
-  folder="submissions"
-  @upload-success="handleSuccess"
-/>
-```
-
-### 路由守卫
-
-自动检查登录状态和角色权限：
-
-```javascript
-// 需要学生角色
-{
-  path: '/student',
-  meta: { requiresAuth: true, roles: ['student'] }
-}
-
-// 需要教师或管理员角色
-{
-  path: '/teacher',
-  meta: { requiresAuth: true, roles: ['teacher', 'admin'] }
-}
-```
-
-## API调用示例
-
-```javascript
-import { studentAPI } from '@/api'
-
-// 获取实验列表
-const experiments = await studentAPI.getExperiments({
-  page: 1,
-  page_size: 20
-})
-
-// 提交作业
-const result = await studentAPI.submitWork({
-  experiment_id: 1,
-  step_id: 5,
-  image_url: 'https://tos.../image.png'
-})
-```
-
-## 开发规范
-
-1. **组件命名**：使用PascalCase
-2. **文件命名**：使用kebab-case
-3. **样式**：使用scoped样式
-4. **状态管理**：使用Pinia stores
-5. **API调用**：统一使用封装的API方法
-
-## 注意事项
-
-⚠️ **图片上传流程**
-
-1. 用户选择图片
-2. 调用 `POST /api/v1/files/upload`
-3. 获取返回的TOS URL
-4. 使用URL提交表单（不传base64）
-
-⚠️ **认证token**
-
-- token存储在localStorage
-- axios自动添加到请求头
-- 401错误自动跳转登录
-
-## 部署
-
-### 使用Nginx
-
-```nginx
-server {
-    listen 80;
-    server_name your-domain.com;
-    
-    root /var/www/excel-training/dist;
-    index index.html;
-    
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-    
-    location /api {
-        proxy_pass http://localhost:5000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
-}
-```
-
-### 使用Docker
-
-```dockerfile
-FROM node:18-alpine as build
-
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
-
-FROM nginx:alpine
-COPY --from=build /app/dist /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
-```
-
-## 许可证
-
-MIT
+To learn React, check out the [React documentation](https://reactjs.org/).

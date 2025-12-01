@@ -6,6 +6,11 @@
 
 import os
 from app import create_app
+from dotenv import load_dotenv
+import os
+
+# 加载.env文件（默认读取项目根目录的.env）
+load_dotenv()
 
 # 创建应用实例
 app = create_app(os.getenv('FLASK_ENV', 'development'))

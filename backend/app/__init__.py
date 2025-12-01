@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Flask应用工厂
+Flask应用工厂 - 修复版
 """
 
 import os
@@ -12,6 +12,36 @@ from app.config import config
 from app.extensions import init_extensions
 from app.api.v1 import init_api
 from app.utils import AppException
+from dotenv import load_dotenv
+
+# ⭐⭐⭐ 修复1: 优化 .env 文件加载 ⭐⭐⭐
+basedir = os.path.abspath(os.path.dirname(__file__))
+
+# 尝试多个可能的.env位置
+possible_env_paths = [
+    os.path.join(os.path.dirname(basedir), '.env'),  # backend/.env
+    os.path.join(basedir, '.env'),  # backend/app/.env
+    os.path.join(os.path.dirname(os.path.dirname(basedir)), '.env'),  # 项目根目录/.env
+]
+
+env_loaded = False
+env_file_path = None
+
+for path in possible_env_paths:
+    if os.path.exists(path):
+        print(f"✅ [ENV] 找到.env文件: {path}")
+        load_dotenv(path, override=True)
+        env_loaded = True
+        env_file_path = path
+        break
+
+if not env_loaded:
+    print(f"⚠️  [ENV] 未找到.env文件，检查以下位置:")
+    for path in possible_env_paths:
+        print(f"  ❌ {path}")
+    print(f"⚠️  [ENV] 将使用系统环境变量或默认配置")
+else:
+    print(f"✅ [ENV] .env文件加载成功: {env_file_path}")
 
 
 def create_app(config_name=None):
@@ -20,8 +50,44 @@ def create_app(config_name=None):
     if config_name is None:
         config_name = os.getenv('FLASK_ENV', 'development')
 
+    print(f"🚀 [APP] 创建Flask应用，环境: {config_name}")
+
     app = Flask(__name__)
     app.config.from_object(config[config_name])
+
+    # ⭐⭐⭐ 修复2: 验证关键配置 ⭐⭐⭐
+    print("\n" + "=" * 60)
+    print("📋 [CONFIG] 关键配置检查:")
+    print("=" * 60)
+
+    critical_configs = {
+        'TOS_ACCESS_KEY': app.config.get('TOS_ACCESS_KEY'),
+        'TOS_SECRET_KEY': app.config.get('TOS_SECRET_KEY'),
+        'TOS_BUCKET': app.config.get('TOS_BUCKET'),
+        'TOS_ENDPOINT': app.config.get('TOS_ENDPOINT'),
+        'DATABASE_URL': app.config.get('SQLALCHEMY_DATABASE_URI'),
+        'REDIS_URL': app.config.get('REDIS_URL'),
+    }
+
+    all_ok = True
+    for key, value in critical_configs.items():
+        if value and value != 'None':
+            # 对于密钥类的配置，只显示前4位
+            if 'KEY' in key or 'SECRET' in key:
+                display_value = f"{str(value)[:4]}...****" if len(str(value)) > 4 else "****"
+            else:
+                display_value = str(value)
+            print(f"  ✅ {key}: {display_value}")
+        else:
+            print(f"  ❌ {key}: 未设置")
+            all_ok = False
+
+    print("=" * 60 + "\n")
+
+    if not all_ok:
+        print("⚠️  [WARN] 某些关键配置未设置，部分功能可能无法正常工作")
+        print("⚠️  [WARN] 请检查 .env 文件是否正确配置")
+        print()
 
     # 初始化扩展
     init_extensions(app)
@@ -37,6 +103,8 @@ def create_app(config_name=None):
 
     # 注册健康检查
     register_health_check(app)
+
+    print(f"✅ [APP] Flask应用创建成功\n")
 
     return app
 
